@@ -1,3 +1,6 @@
+import time
+
+intime = time.perf_counter()
 file = open("inputs\\day_3_input.txt","r") # puzzle input file
 # file = open("test.txt","r") # testing file
 input = file.read().split()
@@ -11,16 +14,13 @@ for i in range(len(input)-1):
             continue
         for i2 in range(i,len(input)):
             for j2 in range(j+1,len(line)):
-#                print(f"Tree at ({i},{j}), searching ({i2},{j2})")
-#                print(f"({i2},{j2}): {input[i2][j2]} --- j-(i2-i) = {j-(i2-i)} --- i2+j2-j = {i2+j2-j}")
                 if (input[i2][j2] == "#") & (j-(i2-i) >= 0) & (i2+j2-j < len(input)):
-#                    print(f"i: {i}, j: {j}, i2: {i2}, j2: {j2}")
                     if (input[i+(j2-j)][j-(i2-i)] == "#") & (input[i2+(j2-j)][j2 - (i2-i)] == "#"):
-#                        print("square")
                         square_count += 1
 
 print(square_count)
 
+print(f"runtime: {time.perf_counter() - intime:.4f} s")
 
 
 
